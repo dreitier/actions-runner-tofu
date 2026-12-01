@@ -36,14 +36,14 @@ RUN apt-get update \
 WORKDIR /tmp/tools
 RUN base="https://github.com/opentofu/opentofu/releases/download/v${TOFU_VERSION}" \
     && zip="tofu_${TOFU_VERSION}_linux_${TARGETARCH}.zip" \
-    && curl -fsSLO "${base}/${zip}" \
-    && curl -fsSLO "${base}/tofu_${TOFU_VERSION}_SHA256SUMS" \
+    && curl -fsSLO --retry 5 --retry-all-errors "${base}/${zip}" \
+    && curl -fsSLO --retry 5 --retry-all-errors "${base}/tofu_${TOFU_VERSION}_SHA256SUMS" \
     && grep " ${zip}\$" "tofu_${TOFU_VERSION}_SHA256SUMS" | sha256sum -c - \
     && unzip -q "${zip}" tofu -d /usr/local/bin \
     && base="https://github.com/gruntwork-io/terragrunt/releases/download/v${TERRAGRUNT_VERSION}" \
     && bin="terragrunt_linux_${TARGETARCH}" \
-    && curl -fsSLO "${base}/${bin}" \
-    && curl -fsSLO "${base}/SHA256SUMS" \
+    && curl -fsSLO --retry 5 --retry-all-errors "${base}/${bin}" \
+    && curl -fsSLO --retry 5 --retry-all-errors "${base}/SHA256SUMS" \
     && grep " ${bin}\$" SHA256SUMS | sha256sum -c - \
     && install -m 0755 "${bin}" /usr/local/bin/terragrunt \
     && rm -rf /tmp/tools
