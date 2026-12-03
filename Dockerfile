@@ -27,8 +27,12 @@ USER 0
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # DL3008: distribution packages are not pinned; the image is rebuilt on every release and weekly in CI
-# hadolint ignore=DL3008
+# DL3005: apt-get upgrade on purpose – the packages of the base image only change when a new actions-runner
+# image is published, so without it a build ships their known vulnerabilities although the fixed packages are
+# already in the Ubuntu repositories
+# hadolint ignore=DL3005,DL3008
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends ca-certificates curl git jq unzip python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
