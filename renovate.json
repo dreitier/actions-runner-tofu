@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "actions-runner-tofu: runner base image, OpenTofu/Terragrunt/AWS CLI versions (Dockerfile ARGs), GitHub Actions, pre-commit hooks, CI tools.",
   "extends": [
-    "github>dreitier/shared-ci-components//renovate/default"
+    "github>dreitier/shared-ci-components//renovate/default",
+    "github>dreitier/shared-ci-components//renovate/automerge-patch"
   ],
   "schedule": [
     "* * * * 1"
