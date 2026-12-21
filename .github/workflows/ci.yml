@@ -82,6 +82,6 @@ jobs:
       # CRITICAL/HIGH with a fix, SARIF to the Security tab (category trivy). Reporting only: findings in the
       # base image are fixed by the next runner release / rebuild
       - name: Scan image with Trivy
-        uses: dreitier/shared-ci-components/trivy-scan@b4a8735b4dab27cc96bfe3897738382d9c037c7d # v1.5.2
+        uses: dreitier/shared-ci-components/trivy-scan@303eb45ac1e0544450c889ac7593441520497ec5 # v1.5.4
         with:
           image: actions-runner-tofu:ci
