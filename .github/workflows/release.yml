@@ -46,7 +46,7 @@ jobs:
     steps:
       - name: Run semantic-release
         id: release
-        uses: dreitier/shared-ci-components/semantic-release@b4a8735b4dab27cc96bfe3897738382d9c037c7d # v1.5.2
+        uses: dreitier/shared-ci-components/semantic-release@303eb45ac1e0544450c889ac7593441520497ec5 # v1.5.4
         with:
           app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -113,7 +113,7 @@ jobs:
 
       # keyless Sigstore signature (GitHub OIDC identity of this workflow), verifiable with `cosign verify`
       - name: Sign image
-        uses: dreitier/shared-ci-components/cosign-sign@b4a8735b4dab27cc96bfe3897738382d9c037c7d # v1.5.2
+        uses: dreitier/shared-ci-components/cosign-sign@303eb45ac1e0544450c889ac7593441520497ec5 # v1.5.4
         with:
           images: ${{ env.IMAGE }}
           digest: ${{ steps.build.outputs.digest }}
@@ -136,12 +136,12 @@ jobs:
     steps:
       - name: Generate SBOM
         id: sbom
-        uses: dreitier/shared-ci-components/sbom@b4a8735b4dab27cc96bfe3897738382d9c037c7d # v1.5.2
+        uses: dreitier/shared-ci-components/sbom@303eb45ac1e0544450c889ac7593441520497ec5 # v1.5.4
         with:
           image: ${{ env.IMAGE }}@${{ needs.image.outputs.digest }}
 
       - name: Upload to Dependency-Track
-        uses: dreitier/shared-ci-components/dependency-track-upload@b4a8735b4dab27cc96bfe3897738382d9c037c7d # v1.5.2
+        uses: dreitier/shared-ci-components/dependency-track-upload@303eb45ac1e0544450c889ac7593441520497ec5 # v1.5.4
         with:
           api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
           bom: ${{ steps.sbom.outputs.file }}
