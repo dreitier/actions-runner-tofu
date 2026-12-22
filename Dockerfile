@@ -3,7 +3,7 @@
 # GitHub Actions runner for the Actions Runner Controller (ARC) with OpenTofu, Terragrunt and the AWS CLI –
 # runs the deploy workflows of dreitier/basement in the cluster (docs/ci-deploy.md there). Jobs run directly
 # in this image (no container mode, no Docker): as user runner (UID 1001), Pod Security "restricted".
-FROM ghcr.io/actions/actions-runner:2.338.2@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
+FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 
 LABEL org.opencontainers.image.source="https://github.com/dreitier/actions-runner-tofu" \
       org.opencontainers.image.description="GitHub Actions runner (ARC) with OpenTofu, Terragrunt and the AWS CLI" \
